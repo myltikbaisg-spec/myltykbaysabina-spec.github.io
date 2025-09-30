@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts Archives - Grid Layout</title>
+    <style>
+        /* Basic reset and styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f0f0;
+        }
+        
+        /* Task 2: Grid Layout */
+        .container {
+            display: grid;
+            grid-template-rows: 80px 1fr 60px;
+            grid-template-columns: 250px 1fr;
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+            height: 100vh;
+            gap: 0;
+        }
+        
+        /* Grid items with distinct styling */
+        .header {
+            grid-area: header;
+            background-color: #740001;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #2d1b42;
+            color: white;
+            padding: 20px;
+        }
+        
+        .main {
+            grid-area: main;
+            background-color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .footer {
+            grid-area: footer;
+            background-color: #1a472a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* Task 3: Image Gallery */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Hover effect with caption overlay */
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .gallery-item:hover .caption {
+            transform: translateY(0);
+        }
+        
+        /* Additional styling for content */
+        h1, h2, h3 {
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Task 2: Grid Layout Structure -->
+    <div class="container">
+        <header class="header">
+            <h1>Hogwarts Archives</h1>
+        </header>
+        
+        <aside class="sidebar">
+            <h3>Hogwarts Houses</h3>
+            <ul>
+                <li>Gryffindor</li>
+                <li>Slytherin</li>
+                <li>Ravenclaw</li>
+                <li>Hufflepuff</li>
+                <li>Order of the Phoenix</li>
+                <li>Death Eaters</li>
+                <li>Ministry of Magic</li>
+                <li>Hogwarts Staff</li>
+            </ul>
+        </aside>
+        
+        <main class="main">
+            <h2>Welcome to the Wizarding World</h2>
+            <p>Explore the magical world of Harry Potter through our collection of images.</p>
+            
+            <!-- Task 3: Image Gallery -->
+            <h3>Magical Gallery</h3>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="crest.jpeg" alt="photo" width="300">
+                    <div class="caption">Gryffindor House</div>
+                </div>
+                <div class="gallery-item">
+                     <img src="s.jpeg" alt="photo" width="300">
+                    <div class="caption">Slytherin House</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="h.jpeg" alt="photo" width="300">
+                    <div class="caption">Ravenclaw House</div>
+                </div>
+                <div class="gallery-item">
+                     <img src="r.jpeg" alt="photo" width="300">
+                    <div class="caption">Hufflepuff House</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="castle.jpeg" alt="photo" width="300">
+                    <div class="caption">Hogwarts Castle</div>
+                </div>
+                <div class="gallery-item">
+                     <img src="qq.jpeg" alt="photo" width="300">
+                    <div class="caption">Quidditch Match</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="ww.jpeg" alt="photo" width="300">
+                    <div class="caption">Diagon Alley</div>
+                </div>
+                <div class="gallery-item">
+                     <img src="potion.jpeg" alt="photo" width="300">
+                    <div class="caption">Potions Class</div>
+                </div>
+                <div class="gallery-item">
+                     <img src="motion.jpeg" alt="photo" width="300">
+                    <div class="caption">Magic Spells</div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2023 Hogwarts School of Witchcraft and Wizardry. All magical rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

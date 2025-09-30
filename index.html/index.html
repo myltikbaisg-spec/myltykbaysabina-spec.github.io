@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+	<html lang="en">
+		<head>
+  			<meta charset="UTF-8">
+  			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  				<title>Flexbox Tasks</title>
+
+  	<style>
+   		 body {
+      			margin: 0;
+      			font-family: Arial, sans-serif;
+    		}
+
+    			/* === Task 0: Navigation Bar === */
+    		header {
+      			display: flex;
+      			justify-content: space-between;
+      			align-items: center;
+      			padding: 20px;
+      			background-color: #333;
+      			color: white;
+    		}	
+    		.logo {	
+      			font-size: 24px;
+      			font-weight: bold;
+    		}
+    		.topnav {
+      			display: flex;
+      			gap: 20px;
+    		}
+    		.topnav a {
+      			color: white;
+      			text-decoration: none;
+      			padding: 8px 16px;
+    		}
+    		.topnav a:hover {
+      			background-color: #ddd;
+      			color: black;
+    		}
+
+    		/* === Task 1: Card Row === */
+    		.card-container {
+      			display: flex;
+      			gap: 20px;
+      			justify-content: center;
+      			padding: 20px;
+    		}
+    		.card {
+      			flex: 1;
+      			background: #f9f9f9;
+      			border: 1px solid #ddd;
+      			border-radius: 10px;
+      			display: flex;
+      			flex-direction: column;
+      			align-items: center;
+      			text-align: center;
+      			padding: 15px;
+      			transition: transform 0.3s, box-shadow 0.3s;
+    		}
+    		.card img {
+      			width: 100%;
+      			max-height: 150px;
+      			object-fit: cover;
+      			border-radius: 8px;
+    		}
+   		.card h3 {
+      			margin: 10px 0;
+    		}
+    		.card p {
+     			flex-grow: 1;
+    		}
+    		.card button {
+      			padding: 8px 16px;
+      			border: none;
+      			border-radius: 5px;
+      			background-color: #333;
+      			color: white;
+      			cursor: pointer;
+    		}
+    		.card:hover {
+     			 transform: translateY(-5px);
+      			box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    		}
+  		</style>
+	</head>
+<body>
+
+		<!-- Navigation Bar -->
+	<header>
+  		<div class="logo">MyLogo</div>
+  		<nav class="topnav">
+    			<a href="#">Task 1</a>
+    			<a href=task1.html>Task 2-3</a>
+    			<a href=task2.html>Tasl 4</a>
+  		</nav>
+	</header>
+
+		<!-- Card Row -->
+		<section class="card-container">
+  			<div class="card">
+    				<img src="har.jpeg" alt="Harry" width="300">
+    					<h3>Harry</h3>
+    			<p>
+ The main protagonist known as "The Boy Who Lived" for surviving Voldemort’s curse as a baby. Brave, loyal, and caring, with a lightning-shaped scar; becomes a skilled wizard, especially in Defense Against the Dark Arts.</p>
+    				 <button onclick="window.location.href='https://en.wikipedia.org/wiki/Harry_Potter_(character)'">Read More</button>
+  			</div>
+  			<div class="card">
+    				<img src="herr.jpeg" alt="Hermione" width="300">
+    					<h3>Hermione</h3>
+    			<p>One of Harry’s best friends — extremely intelligent, hardworking, and book-loving. A Muggle-born witch who uses quick thinking and knowledge to solve problems; fiercely loyal to her friends and causes.</p>
+    				<button onclick="window.location.href='https://en.wikipedia.org/wiki/Hermione_Granger'">Read More</button>
+  			</div>
+  			<div class="card">
+    				<img src="ronn.jpeg" alt="Ron" width="300">
+    					<h3>Ron</h3>
+    			<p>Harry’s other best friend from a large, warm-hearted wizarding family. Loyal and humorous, sometimes insecure but very brave; provides comic relief and proves himself a true hero in difficult moments.</p>
+    				<button onclick="window.location.href='https://en.wikipedia.org/wiki/Ron_Weasley'">Read More</button>
+  			</div>
+		</section>
+
+	</body>
+</html>

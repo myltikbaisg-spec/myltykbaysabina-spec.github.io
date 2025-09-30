@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* Basic reset and styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Page Structure - Grid Layout */
+        .page-container {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            grid-template-columns: 1fr;
+            grid-template-areas: 
+                "header"
+                "main"
+                "footer";
+            min-height: 100vh;
+        }
+        
+        /* Task 2: Flexbox Header Navigation */
+        .header {
+            grid-area: header;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        
+        /* Task 3: Grid Main Section */
+        .main {
+            grid-area: main;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-areas: "projects sidebar";
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .projects {
+            grid-area: projects;
+        }
+        
+        .sidebar {
+            grid-area: sidebar;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        /* Project Cards Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Task 4: Flexbox inside Project Cards */
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+         
+        .project-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .project-description {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            color: #666;
+        }
+        
+        .project-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: background-color 0.3s;
+        }
+        
+        .project-button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Sidebar Content */
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        
+        .skills-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skills-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-info {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        
+        /* Task 5: Footer */
+        .footer {
+            grid-area: footer;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "projects"
+                    "sidebar";
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header with Flexbox Navigation -->
+        <header class="header">
+            <nav class="nav">
+                <div class="logo">Portfolio</div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content with Grid Layout -->
+        <main class="main">
+            <!-- Projects Section -->
+            <section class="projects">
+                <h2>My Projects</h2>
+                <div class="projects-grid">
+                    <!-- Project Card 1 -->
+                    <div class="project-card">   
+				<img src="pr1.jpeg" alt="photo"width="300" height="200" >
+                        <div class="project-content">
+                            <h3 class="project-title">E-Commerce Website</h3>
+                            <p class="project-description">A fully responsive e-commerce platform with shopping cart, user authentication, and payment integration.</p>
+                            <button class="project-button">View Project</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 2 -->
+                    <div class="project-card">
+				<img src="pr2.jpeg" alt="photo" width="300" height="200" >
+                        <div class="project-content">
+                            <h3 class="project-title">Task Management App</h3>
+                            <p class="project-description">A productivity application for managing daily tasks with drag-and-drop functionality and team collaboration features.</p>
+                            <button class="project-button">View Project</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 3 -->
+                    <div class="project-card">
+				<img src="pr3.jpeg" alt="photo" width="300" height="200">
+                        <div class="project-content">
+                            <h3 class="project-title">Weather Dashboard</h3>
+                            <p class="project-description">A real-time weather application that displays current conditions and forecasts for multiple locations.</p>
+                            <button class="project-button">View Project</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 4 -->
+                    <div class="project-card">
+				<img src="pr4.jpeg" alt="photo" width="300" height="200">
+                        <div class="project-content">
+                            <h3 class="project-title">Social Media Analytics</h3>
+                            <p class="project-description">A dashboard for tracking social media performance with interactive charts and reporting tools.</p>
+                            <button class="project-button">View Project</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar Section -->
+            <aside class="sidebar">
+                <h3>Skills & Expertise</h3>
+                <ul class="skills-list">
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript & React</li>
+                    <li>Responsive Web Design</li>
+                    <li>UI/UX Design</li>
+                    <li>Version Control (Git)</li>
+                    <li>RESTful APIs</li>
+                </ul>
+                
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <p>Email: 241327@astanait.edu.kz</p>
+                    <p>Phone: +7 771 194 7863</p>
+                    <p>Location: Astana, Kazakhstan</p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2023 My Portfolio. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
